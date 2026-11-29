@@ -122,3 +122,16 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - Commits created during this milestone: package dependency `e6cb006`; env template `c461e39`; Supabase client `051207e`; migration `21679ca` (follow-up validation fix `3499455`); CI workflow `8bcd035`; frontend README `c8f5ab9`; Vite typings `fd4a498`; technical plan `ac670c9`.
 - Current state: Supabase project exists and publishable key was provided by the user; repository-side client/schema scaffolding is committed. The live Supabase project, GitHub integration, Auth settings, migration application, and Hostinger environment variables remain unverified.
 - Next exact tasks: (1) check GitHub Actions workflow run and fix any type/build errors; (2) inspect the live Supabase Auth settings and enable anonymous sign-ins; (3) review/apply migration in a safe project environment and run RLS tests; (4) implement anonymous guest bootstrap and trusted Edge Function answer submission/aggregate retrieval; (5) configure Hostinger environment variables and verify the deployed app.
+
+
+## Session update — 2026-11-29 (live Supabase schema + guest bootstrap)
+
+- User applied the initial schema SQL through the Supabase SQL Editor. They reported successful execution and confirmed the verification query showed the expected five tables with row security enabled.
+- User ran the `pg_policies` verification query and reported that it returned the expected SELECT policies and one UPDATE policy (profile display name). This is user-reported; the dashboard has not been independently inspected.
+- User confirmed Anonymous Sign-Ins are enabled in Supabase Auth.
+- Added `frontend/src/lib/guest-session.ts`: reuses a persisted Supabase session, or creates an anonymous session with `signInAnonymously()`. A shared promise avoids duplicate creation during React StrictMode effect replay.
+- Updated `frontend/src/App.tsx` to initialize the guest session on app load and show connecting, guest, demo or unavailable status. The Results note now distinguishes a ready guest identity from unsaved demo progress.
+- Updated `frontend/README.md` and `docs/TECHNICAL_PLAN.md` to reflect the actual user-reported live schema/Auth setup and the new guest bootstrap.
+- Relevant commits: guest helper `93bcb1c`; app integration `0a04b41`. Documentation update follows.
+- Important limitations: no build/typecheck was run here; no Hostinger environment variables have been configured or verified; no live questions/challenges, saved answers, real crowd percentages, server-side scoring or Edge Functions exist yet. Existing game content remains illustrative local demo data.
+- Next exact action: configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Hostinger's build environment for this Vite app, then redeploy and verify that the header reports "Guest player". Never add the service-role key or database password to frontend/Hostinger Vite variables.
