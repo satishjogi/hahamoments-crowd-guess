@@ -147,3 +147,11 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - GitHub commits: seed script `d5e2626` (follow-up idempotency fix recorded in latest commit), daily challenge reader `b79e037`, frontend integration `9862293`.
 - GitHub Actions Frontend CI was triggered for the frontend commits; at handoff it was still running. Do not claim typecheck/build passed until the run completes successfully.
 - Not implemented yet: answer persistence, secure Edge Function submission, crowd aggregation, trusted scoring/streaks, or production question management.
+
+
+### Follow-up verification — 2026-11-29
+
+- GitHub Actions initially exposed existing TypeScript issues in the guest-session and Supabase client helpers. Fixed the promise typing/narrowing and environment-variable narrowing.
+- Frontend CI on commit `e2d8d14c46a7ee76cd6e49d64b069a040d8621e0` completed both TypeScript type-check and Vite production build successfully.
+- Reviewed the SQL seed's PostgreSQL CTE visibility behavior and updated it so newly inserted question rows are included when linking the daily challenge. Latest seed correction: `592f8b6`.
+- The user has not yet run the seed SQL or confirmed the live challenge query. The app's deployed state after these latest GitHub commits is not yet verified.
