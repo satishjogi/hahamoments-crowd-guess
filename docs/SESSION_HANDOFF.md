@@ -97,3 +97,14 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - Important limitations: questions and crowd percentages are illustrative local data; guest identity is not persisted; no Supabase connection, live crowd data, server-side scoring, friend links, tests, or deployment have been implemented/verified.
 - Build/typecheck has **not** been run in this environment. The next step is to install dependencies and run `npm run typecheck` and `npm run build`, then browser-review all four screens responsively.
 - The generated concept artwork is still not committed as a production image asset.
+
+
+## Session update — 2026-11-29 (Supabase project setup)
+
+- User created a Supabase project for Hahamoments. Project reference: `gpjgwnzgxihrejpmyqtl`; project API URL: `https://gpjgwnzgxihrejpmyqtl.supabase.co`.
+- User supplied a Supabase **publishable** key (`sb_publishable_…`) in chat. It is intended for browser-side use; the literal key is deliberately **not** recorded in this repository or handoff. Do not request or commit the Supabase secret key, service-role key, or database password.
+- Supabase dashboard link: `https://supabase.com/dashboard/project/gpjgwnzgxihrejpmyqtl`.
+- The project URL format and project reference were identified, but the private dashboard, database, API health and GitHub integration have **not** been independently inspected or verified. A project URL and publishable key alone do not prove that schema, auth, RLS or frontend integration are configured.
+- No Supabase migration, database tables, RLS policies, Auth flow, Supabase client module or Edge Functions have been created yet. The frontend remains a local-data prototype.
+- Next implementation sequence: (1) inspect current frontend files and run install/typecheck/build; (2) add Supabase JS client configuration and a safe `.env.example`; (3) design and commit an initial SQL migration with least-privilege RLS; (4) implement anonymous guest sessions and secure answer submission/aggregate reveal; (5) configure the publishable key as a Hostinger environment variable and verify deployment. Never expose raw player answers or trusted scoring logic to unrestricted client reads/writes.
+- Current milestone: **Supabase project created and publishable key provided; backend integration not yet implemented.**
