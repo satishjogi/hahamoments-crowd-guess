@@ -13,7 +13,7 @@ export function ensureGuestSession(): Promise<GuestSessionStatus> {
   if (!supabase) return Promise.resolve("unconfigured");
 
   if (!guestSessionPromise) {
-    guestSessionPromise = (async () => {
+    const pending: Promise<GuestSessionStatus> = (async (): Promise<GuestSessionStatus> => {
       const { data, error } = await supabase.auth.getSession();
       if (error) throw error;
       if (data.session) return "ready";
@@ -25,6 +25,7 @@ export function ensureGuestSession(): Promise<GuestSessionStatus> {
       guestSessionPromise = null;
       throw error;
     });
+    guestSessionPromise = pending;
   }
 
   return guestSessionPromise;
