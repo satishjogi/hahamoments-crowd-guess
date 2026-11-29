@@ -12,12 +12,13 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabasePublishableKe
  * Keep this nullable while the project is being configured so the demo can
  * continue to build and run before local/hosting environment variables exist.
  */
-export const supabase = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabasePublishableKey, {
-      auth: {
-        autoRefreshToken: true,
-        persistSession: true,
-        detectSessionInUrl: true,
-      },
-    })
-  : null;
+export const supabase =
+  supabaseUrl && supabasePublishableKey
+    ? createClient(supabaseUrl, supabasePublishableKey, {
+        auth: {
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true,
+        },
+      })
+    : null;
