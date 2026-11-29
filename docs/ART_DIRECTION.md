@@ -1,4 +1,4 @@
-# CROWD GUESS — Master Art Direction & Visual Art Bible
+# HAHAMOMENTS — Master Art Direction & Visual Art Bible
 
 > Canonical visual reference for the game's world, mascot and interface. This document records the approved concept direction; exact production assets, logo files, typography and measured design tokens still need to be created and validated.
 
@@ -148,7 +148,7 @@ Before the visual system is considered production-ready, create:
 
 ## 13. Concept board — 2026-11-29
 
-A combined CROWD GUESS concept board was generated in the conversation and accepted by the user as a suitable next visual reference. It brings together:
+A combined Hahamoments concept board was generated in the conversation and accepted by the user as a suitable next visual reference. It brings together:
 - The floating-island twilight world and CROWD GUESS brand presentation.
 - The scarf-wearing robot mascot shown in multiple expressions and gestures.
 - A palette/key-elements panel featuring the Crowd Orb, floating islands and portal motifs.
@@ -159,3 +159,10 @@ Treat this board as an **approved exploratory reference**, not a pixel-perfect s
 The mascot must remain recognizably consistent across all poses: same body proportions, head/display, face treatment, scarf silhouette and materials. Do not copy incidental inaccuracies or garbled microcopy from generated artwork. All screen text, data and controls must be implemented as real accessible UI.
 
 The concept board image was generated during the 2026-11-29 conversation. **It has not been uploaded to this repository yet**; this document preserves its design decisions and status, but does not replace storing the actual image asset.
+
+
+## 14. Brand alignment and frontend-first implementation — 2026-11-29
+
+The public-facing product and game name is **Hahamoments**, matching Hahamoments.com. The tagline is **“What does the crowd think?”** Do not use CROWD GUESS as the game title or logo. Crowd prediction remains the mechanic and the Crowd Orb remains a visual motif; the orb should not force the word “Crowd” into the brand name.
+
+The first frontend pass should restore the original master direction: deep indigo and violet twilight, restrained cyan/teal highlights, warm peach/amber light, atmospheric floating islands and the scarf-wearing robot. Avoid the bright sky-blue, candy-coloured treatment in the exploratory four-screen board. Build interface components so temporary CSS artwork can later be replaced by final optimized illustrations without rewriting gameplay.
