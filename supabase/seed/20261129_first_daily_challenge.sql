@@ -2,6 +2,18 @@
 -- Safe to run more than once. Uses the Malaysia calendar date for the MVP.
 begin;
 
+-- If a matching prompt already exists from an earlier draft, publish it.
+update public.questions
+set status = 'published',
+    published_at = coalesce(published_at, now())
+where prompt in (
+  'Which sounds best for a slow morning?',
+  'For a weekend escape, what would you pick?',
+  'Your ideal movie-night snack?',
+  'Which superpower would you borrow?',
+  'What makes a trip memorable?'
+);
+
 with seed_questions(prompt, option_a, option_b, category, region_tags) as (
   values
     ('Which sounds best for a slow morning?', 'Coffee and a book', 'A long brunch', 'Lifestyle', array['Global']),
