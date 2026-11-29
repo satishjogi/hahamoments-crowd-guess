@@ -73,3 +73,14 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - The master artwork was generated in the conversation and approved as a direction; it has not yet been committed as a repository image asset.
 - No frontend code was created or changed. Tests: documentation-only change; no application tests run.
 - Next exact task: produce the mascot character sheet and screen concept compositions, then define measured design tokens before scaffolding the frontend.
+
+
+## Session update — 2026-11-29 (concept board)
+
+- Generated a combined visual concept board covering the CROWD GUESS brand/world, robot mascot expression sheet, palette/key motifs and four mobile screen explorations.
+- User accepted the concept board as a suitable visual direction/reference.
+- The board is exploratory, not final production UI: use it to guide composition and continuity, but validate all typography, colours, component measurements, copy and data visualization before implementation.
+- Recorded the concept-board scope and approval status in `docs/ART_DIRECTION.md`.
+- Important asset status: the generated image exists in the conversation but has **not** been committed to GitHub. Do not claim that the image file itself is safely stored in the repository.
+- Next step: refine the four core screen compositions as a coherent UI system, then finalize mascot consistency and measured design tokens. Keep the current floating-island world, scarf-wearing robot and Crowd Orb.
+- No frontend code or tests were changed/run in this documentation update.
