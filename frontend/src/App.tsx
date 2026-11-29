@@ -1,4 +1,5 @@
-import {useState} from "react";
+import {useEffect,useState} from "react";
+import {ensureGuestSession} from "./lib/guest-session";
 import {AnimatePresence,motion} from "framer-motion";
 import {ArrowLeft,ArrowRight,Check,ChevronRight,Flame,Home,Share2,Sparkles,Trophy,Users} from "lucide-react";
 type Screen="home"|"question"|"reveal"|"results";
@@ -14,11 +15,13 @@ function Orb(){return <div className="orb"><div className="ring r1"/><div classN
 function World(){return <div className="world" aria-hidden="true"><div className="stars">✦　 ·　 ✧　　 ·　 ✦　　 ·　 ✧</div><div className="isle one"/><div className="isle two"/><div className="isle three"/></div>}
 export default function App(){
 const [screen,setScreen]=useState<Screen>("home");const [n,setN]=useState(0);const [pick,setPick]=useState<number|null>(null);const [answers,setAnswers]=useState<number[]>([]);
+const [guestStatus,setGuestStatus]=useState<"connecting"|"ready"|"demo"|"error">("connecting");
+useEffect(()=>{let active=true;ensureGuestSession().then(status=>{if(active)setGuestStatus(status==="ready"?"ready":"demo")}).catch(()=>{if(active)setGuestStatus("error")});return()=>{active=false}},[]);
 const q=qs[n];const score=answers.reduce((s,a,i)=>s+(a===qs[i].win?1:0),0);
 function start(){setN(0);setPick(null);setAnswers([]);setScreen("question")}
 function reveal(){if(pick===null)return;setAnswers(a=>[...a.slice(0,n),pick]);setScreen("reveal")}
 function next(){if(n===4){setScreen("results")}else{setN(v=>v+1);setPick(null);setScreen("question")}}
-return <main className="app"><World/><header><button className="brand" onClick={()=>setScreen("home")}><span className="brand-icon"><Sparkles size={17}/></span>hahamoments<span className="dot">.</span></button><span className="guest"><i/> Guest player</span></header>
+return <main className="app"><World/><header><button className="brand" onClick={()=>setScreen("home")}><span className="brand-icon"><Sparkles size={17}/></span>hahamoments<span className="dot">.</span></button><span className="guest"><i/> {guestStatus==="connecting"?"Connecting…":guestStatus==="ready"?"Guest player":guestStatus==="demo"?"Demo mode":"Guest session unavailable"}</span></header>
 <AnimatePresence mode="wait">
 {screen==="home"&&<motion.section className="screen home" key="home" initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} exit={{opacity:0}}>
 <div className="copy"><div className="eyebrow">THE DAILY CROWD CHALLENGE</div><h1>What does<br/><em>the crowd</em><br/>think?</h1><p>Five quick questions. One crowd to read. How well can you predict what everyone else is thinking?</p><button className="primary" onClick={start}>Play today’s challenge <ChevronRight size={18}/></button><div className="stats"><span><b>05</b> Questions</span><span><b>~2 min</b> To play</span><span><b>100%</b> Instinct</span></div></div>
@@ -38,7 +41,7 @@ return <main className="app"><World/><header><button className="brand" onClick={
 {screen==="results"&&<motion.section className="screen results" key="results" initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} exit={{opacity:0}}>
 <div className="trophy"><Trophy size={23}/></div><div className="eyebrow center">DAILY CHALLENGE COMPLETE</div><h2>You’ve got a feel<br/>for the <em>crowd.</em></h2><p>Every answer is a little window into how people think.</p>
 <div className="result-grid"><div className="result-card featured"><small>YOUR PREDICTION SCORE</small><b>{score}<i>/ 5</i></b><span>Crowd picks predicted</span></div><div className="result-card"><Flame/><small>DAILY STREAK</small><b>1 <i>day</i></b><span>A new habit starts here</span></div><div className="result-card"><Users/><small>CROWD RANK</small><b>—</b><span>Shown when sample is large enough</span></div></div>
-<div className="result-note"><Mascot small/><span><b>Nice playing!</b> This is a local demo. Your progress isn’t saved yet.</span></div><div className="result-actions"><button className="primary" onClick={start}>Play again <ArrowRight size={17}/></button><button className="secondary" onClick={()=>navigator.clipboard?.writeText("I just played Hahamoments — what does the crowd think?").then(()=>alert("Invite text copied!")).catch(()=>alert("Copy unavailable."))}><Share2 size={16}/> Share</button></div><button className="home-link" onClick={()=>setScreen("home")}><Home size={14}/> Back to Hahamoments</button>
+<div className="result-note"><Mascot small/><span><b>Nice playing!</b> {guestStatus==="ready"?"Your guest identity is ready. Game progress saving is the next step.":"This is currently a local demo. Your progress isn’t saved yet."}</span></div><div className="result-actions"><button className="primary" onClick={start}>Play again <ArrowRight size={17}/></button><button className="secondary" onClick={()=>navigator.clipboard?.writeText("I just played Hahamoments — what does the crowd think?").then(()=>alert("Invite text copied!")).catch(()=>alert("Copy unavailable."))}><Share2 size={16}/> Share</button></div><button className="home-link" onClick={()=>setScreen("home")}><Home size={14}/> Back to Hahamoments</button>
 </motion.section>}
 </AnimatePresence><footer><span>HAHAMOMENTS © 2026</span><span>WHAT DOES THE CROWD THINK?</span></footer></main>
 }
