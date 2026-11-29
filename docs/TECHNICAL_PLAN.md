@@ -1,4 +1,4 @@
-# CROWD GUESS — Technical Plan
+# HAHAMOMENTS — Technical Plan
 
 ## Repository and deployment intent
 
@@ -124,7 +124,7 @@ Start with free/low-cost tiers and curated question content. Avoid AI API calls 
 
 ## Open decisions
 
-- Final brand name, logo and visual assets.
+- Final logo artwork and production visual assets.
 - Exact Hahamoments URL path/subdomain.
 - Scoring formula and crowd-sample threshold.
 - Daily reset timezone and global audience handling.
@@ -132,3 +132,8 @@ Start with free/low-cost tiers and curated question content. Avoid AI API calls 
 - Anonymous account linking provider/flow.
 - Analytics and consent approach, especially for younger users and privacy.
 - Production Supabase plan and Hostinger deployment method.
+
+
+## Frontend milestone — 2026-11-29
+
+The first frontend milestone is a React + TypeScript + Vite application with a responsive four-screen flow (Home, Question, Crowd Reveal, Results), local mock questions and replaceable CSS visual components. Framer Motion is used for restrained transitions. The first milestone does not imply Supabase connectivity, persistent guest identity, real crowd statistics, trusted scoring or production deployment. Add those only in subsequent verified milestones.
