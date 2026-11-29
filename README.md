@@ -45,7 +45,7 @@ This is a monorepo. The frontend and Supabase backend live in this repository an
 - `scripts/` — repeatable development and deployment helpers.
 - `AGENTS.md` — mandatory continuity and contributor instructions.
 
-See [File Structure](docs/FILE_STRUCTURE.md) for the full planned tree and responsibilities. Directories currently contain structural placeholders; the actual app scaffold and dependencies are the next implementation step.
+See [File Structure](docs/FILE_STRUCTURE.md) for the full planned tree and responsibilities. The React/Vite app and Supabase integration are implemented in the current repository; see the status below and the Session Handoff for verified milestones.
 
 ## Start here
 
@@ -57,7 +57,7 @@ See [File Structure](docs/FILE_STRUCTURE.md) for the full planned tree and respo
 
 ## Current status
 
-Frontend implementation has started. The initial React/Vite application is being scaffolded with a four-screen mock-data gameplay flow; Supabase, production assets, CI and deployment remain unimplemented/unverified.
+The React/Vite frontend is connected to Supabase for anonymous guest identity and live daily-question reads. The initial schema/RLS, published question bank and daily challenge are set up. Supabase pg_cron daily rotation is registered at 00:00 Malaysia time. Player answer submission, real crowd statistics and trusted scoring are still pending.
 
 ## Project principles
 
