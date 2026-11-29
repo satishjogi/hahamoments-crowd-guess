@@ -1,4 +1,4 @@
-# AI / Contributor Instructions — CROWD GUESS
+# AI / Contributor Instructions — HAHAMOMENTS
 
 Before making changes, read:
 1. `README.md`
@@ -9,7 +9,7 @@ Before making changes, read:
 
 ## Preserve the original intention
 
-CROWD GUESS is an immersive, browser-first social prediction game for Hahamoments.com. Players predict what the crowd will choose, then experience a satisfying animated crowd reveal. The game must be guest-first and support asynchronous friend-to-friend challenges through shareable links.
+Hahamoments is an immersive, browser-first social prediction game for Hahamoments.com. Players predict what the crowd will choose, then experience a satisfying animated crowd reveal. The game must be guest-first and support asynchronous friend-to-friend challenges through shareable links.
 
 Do not quietly turn this into:
 - A generic trivia quiz.
@@ -72,3 +72,8 @@ The documented tree is the target organization; placeholder README files do not 
 - Update documentation when decisions change.
 - At the end of a work session, update `docs/SESSION_HANDOFF.md` with completed work, current state, next steps, open questions and relevant commit/branch.
 - Keep secrets out of examples; use placeholders in `.env.example`.
+
+
+## Brand rule
+
+The official public-facing game brand is **Hahamoments** and the tagline is **“What does the crowd think?”** Do not reintroduce CROWD GUESS as the game title. The existing repository slug is retained for continuity. Build the frontend before final production artwork, using replaceable CSS-based atmosphere/mascot/orb placeholders while preserving the approved deep-violet floating-island art direction.
