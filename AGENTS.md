@@ -35,7 +35,8 @@ Do not quietly turn this into:
 - Use React + TypeScript + Vite; Tailwind for styling.
 - Framer Motion for UI motion; PixiJS for performant 2D scene effects when appropriate.
 - Treat the supplied Krillion site as broad inspiration for cohesive, art-directed game presentation only. Create original CROWD GUESS artwork, layouts, typography, interface, characters and visual motifs; do not copy its assets or distinctive design.
-- Establish one visual design system before implementing individual screens. Home, questions, crowd reveal and results must use the same illustration/rendering style, world, palette, typography, component geometry, icon style and motion language.
+- Follow `docs/ART_DIRECTION.md` as the canonical visual art bible. The approved direction is a stylized illustrated 3D floating-island world at purple twilight, with a friendly scarf-wearing robot mascot and a recurring luminous Crowd Orb motif.
+- Establish one visual design system before implementing individual screens. Home, questions, crowd reveal and results must use the same illustration/rendering style, world, palette, typography, component geometry, icon style and motion language. Do not treat the mascot as optional decoration or redesign it independently per screen.
 - Gameplay screens may use quieter compositions for readability, but must remain recognizably part of the same world.
 - Never mix unrelated photo, flat-vector, 3D, neon sci-fi or illustration styles between screens.
 - The environment creates atmosphere; gameplay stays simple, legible and fast.
