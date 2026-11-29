@@ -21,18 +21,24 @@ Do not quietly turn this into:
 ## Product priorities
 
 1. Fun, clarity and a strong first-play experience.
-2. Immersive, premium visual identity and signature Crowd Reveal.
+2. One cohesive, original illustrated world across the complete game.
 3. Fast mobile performance and accessibility.
 4. Guest play and friend challenge viral loop.
 5. Fair server-validated scoring and secure data access.
-6. Low operating cost and maintainable architecture.
-7. Monetization only after retention/sharing validation.
+6. Globally balanced questions rather than a US-default content perspective.
+7. Low operating cost and maintainable architecture.
+8. Monetization only after retention/sharing validation.
 
 ## Design/implementation standards
 
 - Mobile-first responsive layout.
 - Use React + TypeScript + Vite; Tailwind for styling.
 - Framer Motion for UI motion; PixiJS for performant 2D scene effects when appropriate.
+- Treat the supplied Krillion site as broad inspiration for cohesive, art-directed game presentation only. Create original CROWD GUESS artwork, layouts, typography, interface, characters and visual motifs; do not copy its assets or distinctive design.
+- Establish one visual design system before implementing individual screens. Home, questions, crowd reveal and results must use the same illustration/rendering style, world, palette, typography, component geometry, icon style and motion language.
+- Gameplay screens may use quieter compositions for readability, but must remain recognizably part of the same world.
+- Never mix unrelated photo, flat-vector, 3D, neon sci-fi or illustration styles between screens.
+- The environment creates atmosphere; gameplay stays simple, legible and fast.
 - Keep semantic text and controls accessible outside canvas graphics.
 - Support reduced motion, keyboard use and visible focus.
 - Avoid unnecessary dependencies and oversized assets.
@@ -41,6 +47,14 @@ Do not quietly turn this into:
 - Never put service-role keys, private tokens or secrets in client bundles or Git.
 - Server validates answers, challenge access and scoring.
 - Use migrations for schema changes and RLS for exposed tables.
+
+## Content standards
+
+- Do not assume the audience is primarily American.
+- Build daily sets from globally relatable and geographically diverse prompts; include Asian and Southeast Asian perspectives without treating Asia as culturally uniform.
+- Avoid excessive US-specific celebrities, brands, sports, slang and entertainment references.
+- Tag questions by category, geographic/cultural relevance, difficulty, language and date sensitivity.
+- Keep category selection optional; preserve a shared, mixed daily challenge by default to protect comparable crowd data.
 
 ## Repository organization
 
