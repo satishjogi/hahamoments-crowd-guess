@@ -1,6 +1,6 @@
 # Repository File Structure
 
-This repository is the single source of truth for CROWD GUESS. It is a monorepo: the browser game and Supabase backend live together, while being deployed independently.
+This repository is the single source of truth for Hahamoments. The public game brand is Hahamoments; the repository slug remains unchanged for continuity. It is a monorepo: the browser game and Supabase backend live together, while being deployed independently.
 
 ## Planned structure
 
