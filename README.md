@@ -1,6 +1,6 @@
-# CROWD GUESS
+# HAHAMOMENTS
 
-**An immersive, crowd-powered social prediction game for Hahamoments.com.**
+**An immersive, crowd-powered social prediction game at Hahamoments.com.**
 
 Players predict which answer most people will choose—not the objectively correct answer. Then the crowd is revealed, the score is calculated, and players challenge friends to beat them.
 
@@ -57,10 +57,15 @@ See [File Structure](docs/FILE_STRUCTURE.md) for the full planned tree and respo
 
 ## Current status
 
-Planning/documentation and repository structure stage. Application code, database schema, CI workflows and live integrations are not yet implemented or confirmed.
+Frontend implementation has started. The initial React/Vite application is being scaffolded with a four-screen mock-data gameplay flow; Supabase, production assets, CI and deployment remain unimplemented/unverified.
 
 ## Project principles
 
 Guest-first. Friend challenges are core. Immersion is a defining feature. Mobile performance and accessibility matter. Scores are server-validated. Keep the MVP low-cost and maintainable. Monetize after proving the game loop.
 
 See the documents above for the complete brief and continuity notes.
+
+
+## Brand
+
+**Hahamoments** is the public-facing product and game brand. The tagline is **“What does the crowd think?”** The crowd-prediction mechanic remains the core gameplay, but “Crowd Guess” is no longer the product name. The repository name may remain `hahamoments-crowd-guess` for continuity.
