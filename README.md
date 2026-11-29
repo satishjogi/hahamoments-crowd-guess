@@ -34,16 +34,30 @@ Premium indie-game / social-experiment atmosphere: midnight and indigo environme
 
 GitHub Pages is not the selected production host for this commercial game. Hosting/deployment integrations must be verified before claiming they are configured.
 
+## Repository structure
+
+This is a monorepo. The frontend and Supabase backend live in this repository and deploy independently.
+
+- `frontend/` — React browser game, public assets and tests.
+- `supabase/` — database migrations, Edge Functions and backend tests.
+- `docs/` — product, technical, structure and handoff documentation.
+- `.github/workflows/` — CI and deployment automation.
+- `scripts/` — repeatable development and deployment helpers.
+- `AGENTS.md` — mandatory continuity and contributor instructions.
+
+See [File Structure](docs/FILE_STRUCTURE.md) for the full planned tree and responsibilities. Directories currently contain structural placeholders; the actual app scaffold and dependencies are the next implementation step.
+
 ## Start here
 
 1. Read [Product Vision](docs/PRODUCT_VISION.md) — canonical concept, gameplay, visuals and monetization.
 2. Read [Technical Plan](docs/TECHNICAL_PLAN.md) — architecture, data model, security and deployment.
-3. Read [AI / Contributor Instructions](AGENTS.md) — how to preserve intent when working in this repository.
-4. Read [Session Handoff](docs/SESSION_HANDOFF.md) — current status and next tasks.
+3. Read [File Structure](docs/FILE_STRUCTURE.md) — intended codebase organization.
+4. Read [AI / Contributor Instructions](AGENTS.md) — how to preserve intent when working in this repository.
+5. Read [Session Handoff](docs/SESSION_HANDOFF.md) — current status and next tasks.
 
 ## Current status
 
-Planning/documentation stage. Repository was newly created; application code and live integrations are not yet confirmed.
+Planning/documentation and repository structure stage. Application code, database schema, CI workflows and live integrations are not yet implemented or confirmed.
 
 ## Project principles
 
