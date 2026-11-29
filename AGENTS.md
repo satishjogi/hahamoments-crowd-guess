@@ -4,7 +4,8 @@ Before making changes, read:
 1. `README.md`
 2. `docs/PRODUCT_VISION.md`
 3. `docs/TECHNICAL_PLAN.md`
-4. `docs/SESSION_HANDOFF.md`
+4. `docs/FILE_STRUCTURE.md`
+5. `docs/SESSION_HANDOFF.md`
 
 ## Preserve the original intention
 
@@ -40,6 +41,12 @@ Do not quietly turn this into:
 - Never put service-role keys, private tokens or secrets in client bundles or Git.
 - Server validates answers, challenge access and scoring.
 - Use migrations for schema changes and RLS for exposed tables.
+
+## Repository organization
+
+Follow `docs/FILE_STRUCTURE.md`. Keep product features modular under `frontend/src/features/`, graphics and PixiJS scenes under `frontend/src/graphics/`, trusted backend operations under `supabase/functions/`, and all database changes in `supabase/migrations/`. Do not place the whole application in a single component or mix privileged backend code into the frontend.
+
+The documented tree is the target organization; placeholder README files do not mean the application scaffold has already been implemented.
 
 ## Working protocol
 
