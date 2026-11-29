@@ -54,9 +54,14 @@ challenge as (
   returning id
 ),
 all_seed_questions as (
+  -- Rows inserted by a data-modifying CTE are not visible through the base
+  -- table to sibling CTEs in the same statement, so include RETURNING rows.
   select q.id, q.prompt
   from public.questions q
   join seed_questions s on s.prompt = q.prompt
+  union all
+  select inserted.id, inserted.prompt
+  from inserted_questions inserted
 )
 insert into public.challenge_questions (challenge_id, question_id, position)
 select c.id, q.id,
