@@ -53,11 +53,15 @@ Friend-to-friend asynchronous play is a core feature, not a later afterthought. 
 
 ## Visual identity and art direction
 
-### Core direction: one original illustrated game world
+### Core direction: approved floating illustrated world
 
-CROWD GUESS must feel like a cohesive, art-directed game experience, taking broad inspiration from the consistency and graphic confidence of the supplied Krillion reference while creating its **own original visual identity, artwork, characters, interface and world**. Do not copy Krillion's layouts, assets, illustrations, branding, copy or distinctive design details.
+CROWD GUESS uses a cohesive, original floating-island world at purple twilight, rendered as a polished, stylized illustrated 3D environment. The approved concept includes suspended rocky islands, domed structures, bridges, crystals, unusual plants, soft mist and a deep indigo sky, with violet/purple atmosphere, cyan accents and warm peach/pink/orange light.
 
-The visual direction is **immersive, playful, polished and illustration-led**. It should feel like entering one imaginative world, not a conventional quiz website with unrelated graphics added to each screen. The specific world concept can be developed creatively (for example, surreal digital landscapes or an imaginative abstract universe), but once selected it becomes the single visual source of truth.
+A small, friendly scarf-wearing robot mascot is approved as a recurring character and part of the game's identity. A luminous Crowd Orb, orbital rings and star-like motifs connect the world to the crowd-prediction mechanic. The mascot should guide and react briefly without competing with gameplay.
+
+The generated master artwork is the current direction-setting reference, not a final production asset pack or locked final logo. Exact fonts, sampled colour values, logo files and production assets remain to be finalized in `docs/ART_DIRECTION.md`.
+
+The visual direction is **immersive, playful, polished and illustration-led**. It should feel like entering one imaginative world, not a conventional quiz website with unrelated graphics added to each screen. Treat the supplied Krillion reference only as broad inspiration for cohesive game presentation; create original CROWD GUESS artwork, layouts, typography, interface, characters and world. Do not copy Krillion's layouts, assets, illustrations, branding, copy or distinctive design details.
 
 ### Non-negotiable consistency across all screens
 
