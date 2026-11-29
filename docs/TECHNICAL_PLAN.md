@@ -158,3 +158,8 @@ Next: configure the Supabase URL and publishable key as Hostinger build environm
 ## Live daily-question milestone — 2026-11-29
 
 The frontend now reads the published daily challenge and its ordered questions from Supabase using the authenticated SELECT policies. The first seed script is `supabase/seed/20261129_first_daily_challenge.sql`; it publishes five starter questions for the current `Asia/Kuala_Lumpur` date. Run it in the Supabase SQL Editor after the initial schema has been applied. The UI deliberately does not display fake crowd percentages or a fabricated score: answers remain in the browser session only until the trusted submission function is implemented. This milestone does not yet save player answers or calculate real crowd results.
+
+
+### CI verification — 2026-11-29
+
+GitHub Actions caught and prompted fixes to TypeScript typing in the guest-session helper and Supabase client initialization. On commit `e2d8d14c46a7ee76cd6e49d64b069a040d8621e0`, the Frontend CI job completed both `npm run typecheck` and `npm run build` successfully. The subsequent SQL seed CTE visibility correction is database-script-only and does not change frontend source.
