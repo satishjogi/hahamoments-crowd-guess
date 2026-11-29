@@ -8,10 +8,8 @@
 -- not already contain five questions. It never replaces a complete challenge.
 -- If players have already answered an incomplete challenge, it stops safely.
 
-create extension if not exists pg_cron with schema pg_catalog;
-
-grant usage on schema cron to postgres;
-grant all privileges on all tables in schema cron to postgres;
+-- pg_cron must already be enabled in Supabase Dashboard > Integrations > Cron.
+-- Do not recreate the managed extension or alter its internal permissions here.
 
 create or replace function public.generate_daily_challenge()
 returns void
@@ -151,8 +149,11 @@ revoke all on function public.generate_daily_challenge()
 select public.generate_daily_challenge();
 
 -- Schedule at 16:00 UTC, which is midnight at the start of the next
--- calendar day in Malaysia (UTC+8). Re-running this script updates the
--- same named job rather than creating duplicate jobs.
+-- calendar day in Malaysia (UTC+8). Remove any prior job with this name first.
+select cron.unschedule(jobid)
+from cron.job
+where jobname = 'hahamoments-daily-challenge';
+
 select cron.schedule(
   'hahamoments-daily-challenge',
   '0 16 * * *',
