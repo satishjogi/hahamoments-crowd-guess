@@ -155,3 +155,61 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - Frontend CI on commit `e2d8d14c46a7ee76cd6e49d64b069a040d8621e0` completed both TypeScript type-check and Vite production build successfully.
 - Reviewed the SQL seed's PostgreSQL CTE visibility behavior and updated it so newly inserted question rows are included when linking the daily challenge. Latest seed correction: `592f8b6`.
 - The user has not yet run the seed SQL or confirmed the live challenge query. The app's deployed state after these latest GitHub commits is not yet verified.
+
+
+---
+
+## Session update — 2026-11-29 (live question bank + automated daily rotation)
+
+This section supersedes earlier handoff statements that described Supabase integration, live daily questions, or the deployed frontend as not yet implemented. Status below reflects the user's latest confirmations in this session; the assistant has not independently accessed the private Supabase project.
+
+### Confirmed live setup
+- Supabase project: `gpjgwnzgxihrejpmyqtl` (`https://gpjgwnzgxihrejpmyqtl.supabase.co`).
+- Initial schema is applied. User confirmed all five tables exist and RLS is enabled; expected policies were verified in SQL Editor.
+- Anonymous sign-ins are enabled.
+- Frontend has Supabase client configuration, guest-session bootstrap, and live daily challenge loading. It reads the published challenge for the Malaysia calendar date and `Asia/Kuala_Lumpur` timezone.
+- User confirmed the deployed Hahamoments frontend displays the refreshed questions from Supabase.
+- The question bank seed `supabase/seed/20261129_international_question_bank_100.sql` was run. User reported a verification count of 104 published questions after publishing the draft bank. Treat 104 as the user-reported current total at that point, not a live independently checked count.
+- Today's challenge was refreshed using `supabase/seed/20261129_refresh_todays_daily_challenge.sql`. The user confirmed the new prompts/options appeared both on the frontend and in the SQL verification results.
+- The refresh operation is designed to avoid changing a challenge once player answers exist and to choose five published questions with category variety and recent-use avoidance where possible.
+
+### Daily automation
+- Added `supabase/seed/20261129_enable_daily_rotation.sql`, defining `public.generate_daily_challenge()` and scheduling it through the already-installed Supabase `pg_cron` extension.
+- Important operational note: the first run failed because the script attempted to create/configure the managed `pg_cron` extension and Supabase returned SQLSTATE `2BP01` (dependent privileges exist) while altering managed `cron` privileges. Do not reinstall the extension, alter internal `cron` permissions, or use `CASCADE` to work around this.
+- User checked `pg_extension` / `cron.job` and confirmed Cron was already present/active. The user removed the extension-creation statement from the SQL Editor script and reran it successfully.
+- User confirmed the generator returned five prompts and answer options, and verified the scheduled job row showed active = true with schedule `0 16 * * *`.
+- Schedule interpretation: Supabase Cron is scheduled in UTC; `0 16 * * *` is 00:00 the following day in Malaysia (UTC+8).
+- The generator preserves an existing complete five-question challenge, refuses to alter an incomplete challenge that already has answers, selects five published questions with category diversity, and prioritizes questions not used in the preceding 30 days when possible.
+- The SQL script must remain free of `CREATE EXTENSION` / extension permission changes. Cron is already enabled in this project.
+
+### Current confirmed milestone
+- Supabase schema + RLS: user-confirmed applied.
+- Anonymous guest authentication: user-confirmed enabled.
+- Published question bank: user-confirmed 104 published at last verification.
+- Live daily challenge read by frontend: user-confirmed working.
+- Daily rotation function: user-confirmed successful test.
+- Daily Cron job: user-confirmed active, `0 16 * * *`.
+- GitHub remains the source of truth. Hostinger is configured to deploy the frontend from `main` with app root `frontend`; no new frontend change was made in this automation milestone.
+
+### Not implemented yet
+- Saving player answers.
+- Secure Edge Function for answer submission and duplicate protection.
+- Trusted crowd aggregation / reveal percentages.
+- Server-side scoring, streaks or percentile calculations.
+- Friend challenge links, group play and leaderboards.
+- Admin question-management interface.
+- Automated verification/monitoring of Cron runs and failure alerts.
+
+### Next work (resume when requested)
+1. Implement a secure Supabase Edge Function for submitting a player's answers; do not grant direct client write access to `player_answers`.
+2. Define idempotency/duplicate-submission rules and validate challenge membership, question IDs and allowed options server-side.
+3. Add privacy-safe crowd aggregation with a minimum sample threshold before showing distributions.
+4. Implement trusted score/streak calculation and results retrieval.
+5. Add tests and document deployment steps that the user can complete in the Supabase dashboard/browser without using a local terminal.
+6. Keep the current working daily-question and Cron setup intact while implementing these features.
+
+### Safety and operational reminders
+- Never request or commit the database password, service-role key, or other Supabase secrets. The publishable key is not recorded in GitHub.
+- Do not change existing RLS policies casually; preserve the current no-direct-client-write design for player answers.
+- User prefers browser-based, step-by-step instructions and does not want npm, terminal, CLI or local-PC workflows.
+- Do not ask the user to repeat the setup above; use this handoff as the current project state.
