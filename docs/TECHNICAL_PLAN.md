@@ -163,3 +163,39 @@ The frontend now reads the published daily challenge and its ordered questions f
 ### CI verification — 2026-11-29
 
 GitHub Actions caught and prompted fixes to TypeScript typing in the guest-session helper and Supabase client initialization. On commit `e2d8d14c46a7ee76cd6e49d64b069a040d8621e0`, the Frontend CI job completed both `npm run typecheck` and `npm run build` successfully. The subsequent SQL seed CTE visibility correction is database-script-only and does not change frontend source.
+
+
+---
+
+## Live implementation status — 2026-11-29
+
+The following items have been applied by the user in the live Supabase project and confirmed in conversation. They are user-reported confirmations, not direct inspection by the assistant.
+
+### Database, content and frontend
+- Initial schema migration is applied; five tables are present and RLS is enabled. The user verified the expected policies in Supabase SQL Editor.
+- Anonymous sign-ins are enabled.
+- The frontend creates/reuses an anonymous Supabase session and loads the published daily challenge for the `Asia/Kuala_Lumpur` date.
+- The live frontend successfully displays the question set currently linked to the daily challenge.
+- The 100-question international/regional question bank seed was run; the user reported 104 questions published after the publish operation.
+- Today's daily challenge was refreshed from the published bank. The user verified the new five prompts/options in both the frontend and SQL query results.
+- Seed files: `supabase/seed/20261129_international_question_bank_100.sql`, `supabase/seed/20261129_refresh_todays_daily_challenge.sql`.
+
+### Automated daily challenge creation
+- `supabase/seed/20261129_enable_daily_rotation.sql` defines `public.generate_daily_challenge()` and registers a `pg_cron` job named `hahamoments-daily-challenge`.
+- The Supabase project already had `pg_cron` enabled. An initial attempt to run extension setup caused SQLSTATE `2BP01` due to dependent privileges while Supabase configured internal `cron` permissions. Do not include extension creation or permission changes in this project's script; do not use `CASCADE` to bypass the conflict.
+- The user removed the extension-creation statement and successfully ran the SQL script. The user confirmed the function returned five prompts/options and the scheduled job was active.
+- Cron expression: `0 16 * * *` (16:00 UTC = 00:00 Asia/Kuala_Lumpur).
+- The generator is designed to create a challenge only when needed, preserve an already-complete five-question challenge, refuse to change an incomplete challenge after answers exist, and prioritize category variety and avoiding question reuse in the previous 30 days where possible.
+- To verify later:
+  ```sql
+  select jobid, jobname, schedule, active
+  from cron.job
+  where jobname = 'hahamoments-daily-challenge';
+  ```
+
+### Remaining backend work
+- Player answers are not yet persisted. The frontend currently makes clear that answers are not saved and real crowd statistics/scoring are not active.
+- Implement a Supabase Edge Function for trusted answer submission; preserve RLS and do not add direct client write permissions to `player_answers`.
+- Then add duplicate protection/idempotency, crowd aggregation with minimum sample thresholds, trusted scoring/streaks, and results retrieval.
+- No new frontend deployment is required for the database-only daily rotation change.
+- User prefers browser-only Supabase/GitHub instructions; avoid requiring local npm/terminal/CLI steps.
