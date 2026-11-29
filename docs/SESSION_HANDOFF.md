@@ -17,9 +17,11 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - Friend-to-friend challenges: core feature; shareable unique links; async guest play.
 - Group challenge and private weekly league: planned modes.
 - Guest-first: no mandatory signup; anonymous identity; optional account linking later.
-- **Visual direction:** one cohesive, original illustrated game world across home, question, crowd reveal and results. Broad inspiration from Krillion's cohesive art direction is acceptable, but all CROWD GUESS artwork, layouts, typography, characters, interface and motifs must be original.
+- **Visual direction approved:** a stylized illustrated 3D floating-island world at purple twilight, with suspended islands, domed structures, bridges, crystals, plants, mist and an indigo/violet atmosphere accented by cyan and warm peach/pink/orange light.
+- **Mascot approved:** a small, friendly robot wearing a scarf is a recurring character and part of the game's identity. A luminous Crowd Orb, orbital rings and star-like motifs are recurring visual language.
+- `docs/ART_DIRECTION.md` is the canonical art bible. The generated master artwork is a direction-setting reference; it has not yet been committed as a repository asset. Final logo, font, exact colour values and production assets remain open.
 - **Visual consistency is mandatory:** same illustration/rendering style, environment language, palette, lighting, typography, component geometry, icon style and motion language across all screens. Gameplay can simplify the composition for readability but must still look like the same world. Do not mix unrelated styles screen-to-screen.
-- The world concept is intentionally open for creative development; do not prematurely lock it to an ocean, space, jungle or other theme without a deliberate design decision.
+- The floating-island direction and mascot have now been deliberately approved. Do not replace this world or remove the mascot without an explicit user decision.
 - The signature crowd reveal should animate using the same established visual language.
 - Graphics must be immersive but mobile-fast; support reduced motion; optional sound muted by default.
 - Questions should be globally balanced, not US-centric. Include Asian and Southeast Asian perspectives while recognizing the diversity of regions and cultures.
@@ -39,21 +41,22 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - The repository remains documentation-first. No application code, deployment integration, Supabase project, CI workflow or production hosting has been verified as implemented.
 
 ## Next recommended actions
-1. Review and approve one original master art direction and visual reference board for CROWD GUESS.
-2. Define design tokens and reusable components from that master direction before designing individual screens.
-3. Scaffold the React + TypeScript + Vite + Tailwind frontend.
-4. Build the home/entry experience and one playable question using mock/local data.
-5. Extend the same visual system to crowd reveal and results; check all four screens side-by-side for consistency.
-6. Build the five-question daily challenge flow with mock data, then connect Supabase.
-7. Define and test the score formula and minimum crowd sample handling.
-8. Implement anonymous guest auth and secure server-side answer submission.
-9. Add friend challenge links, migrations, RLS policies, tests and deployment workflows.
-10. Verify Hostinger and Supabase setup before production deployment.
+1. Turn the approved master concept into a visual reference board and create the mascot character sheet.
+2. Sample exact colour tokens from the approved artwork; select and verify typography and reusable UI components.
+3. Create consistent Home, Question, Crowd Reveal and Results screen compositions from the art bible.
+4. Scaffold the React + TypeScript + Vite + Tailwind frontend.
+5. Build the home/entry experience and one playable question using mock/local data.
+6. Extend the same visual system to crowd reveal and results; check all four screens side-by-side for consistency.
+7. Build the five-question daily challenge flow with mock data, then connect Supabase.
+8. Define and test the score formula and minimum crowd sample handling.
+9. Implement anonymous guest auth and secure server-side answer submission.
+10. Add friend challenge links, migrations, RLS policies, tests and deployment workflows.
+11. Verify Hostinger and Supabase setup before production deployment.
 
 ## Open decisions
 - Final brand/logo and whether CROWD GUESS remains the name.
-- Final original world theme and master artwork; do not infer this from the Krillion reference.
-- Exact palette and typography, to be set in the master design system.
+- Exact palette values to sample from master artwork and final typography selection.
+- Final production master artwork, mascot character sheet and screen-specific asset exports.
 - Scoring formula and minimum crowd sample for percentile/results.
 - Daily reset timezone.
 - Question taxonomy and ongoing regional balance measured against actual audience data.
@@ -63,9 +66,10 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - Production plan and deploy configuration.
 
 ## Session update — 2026-11-29
-- Updated `docs/PRODUCT_VISION.md` with a single original illustrated-world art direction, strict cross-screen consistency rules, globally balanced question strategy and optional category selection.
-- Updated `AGENTS.md` with implementation guardrails to keep all screens visually coherent and content internationally balanced.
-- Updated this handoff to record the confirmed decisions and next implementation steps.
-- No frontend code was created or changed in this documentation update.
-- Tests: documentation-only change; no application tests run.
-- Next exact task: establish an original master art direction and design tokens, then scaffold the frontend. Keep the exact visual style open until the master direction is deliberately approved.
+- Updated `docs/PRODUCT_VISION.md` with the approved floating illustrated world, recurring robot mascot, Crowd Orb motif, strict cross-screen consistency rules, globally balanced question strategy and optional category selection.
+- Added `docs/ART_DIRECTION.md` as the canonical visual art bible, including world mood, mascot rules, Crowd Orb, palette/material guidance, interface language, screen application, motion, accessibility and asset checklist.
+- Updated `AGENTS.md` to require adherence to the art bible and preserve the approved mascot/world.
+- Updated this handoff with the approved visual direction and revised next steps.
+- The master artwork was generated in the conversation and approved as a direction; it has not yet been committed as a repository image asset.
+- No frontend code was created or changed. Tests: documentation-only change; no application tests run.
+- Next exact task: produce the mascot character sheet and screen concept compositions, then define measured design tokens before scaffolding the frontend.
