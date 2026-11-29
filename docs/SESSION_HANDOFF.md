@@ -135,3 +135,15 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - Relevant commits: guest helper `93bcb1c`; app integration `0a04b41`. Documentation update follows.
 - Important limitations: no build/typecheck was run here; no Hostinger environment variables have been configured or verified; no live questions/challenges, saved answers, real crowd percentages, server-side scoring or Edge Functions exist yet. Existing game content remains illustrative local demo data.
 - Next exact action: configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Hostinger's build environment for this Vite app, then redeploy and verify that the header reports "Guest player". Never add the service-role key or database password to frontend/Hostinger Vite variables.
+
+
+## Session update — 2026-11-29 (first live daily questions)
+
+- Added `frontend/src/lib/daily-challenge.ts` to read the current published five-question challenge from Supabase, using the `Asia/Kuala_Lumpur` calendar date and the existing authenticated read policies.
+- Replaced the frontend's hardcoded question array with live challenge loading. The home screen now waits for a published challenge, and the question screen renders the prompt/options/categories from Supabase.
+- Removed fabricated crowd percentages and demo scoring from the reveal/results UI. Until trusted answer submission and real aggregate data exist, the UI explicitly says answers are session-only and live crowd results/scoring are not active.
+- Added `supabase/seed/20261129_first_daily_challenge.sql`, an idempotent SQL script to publish five starter questions and attach them in order to today's Malaysia-timezone daily challenge. It uses the current Malaysia date at execution time.
+- User action still required: run the seed SQL in the Supabase SQL Editor, then redeploy the frontend from the updated `main` branch in Hostinger.
+- GitHub commits: seed script `d5e2626` (follow-up idempotency fix recorded in latest commit), daily challenge reader `b79e037`, frontend integration `9862293`.
+- GitHub Actions Frontend CI was triggered for the frontend commits; at handoff it was still running. Do not claim typecheck/build passed until the run completes successfully.
+- Not implemented yet: answer persistence, secure Edge Function submission, crowd aggregation, trusted scoring/streaks, or production question management.
