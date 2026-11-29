@@ -1,10 +1,10 @@
-# CROWD GUESS — Product Vision & Design Brief
+# HAHAMOMENTS — Product Vision & Design Brief
 
 > This document is the canonical product-intent reference. Read it before making product, design, or architecture decisions.
 
 ## The idea
 
-CROWD GUESS is a browser-first social prediction game for **Hahamoments.com**. Players are not trying to know the objectively correct answer; they try to predict **which answer most people will choose**. The fun comes from understanding people, surprising crowd results, friendly competition, and the reveal.
+Hahamoments is a browser-first social prediction game for **Hahamoments.com**. Players are not trying to know the objectively correct answer; they try to predict **which answer most people will choose**. The fun comes from understanding people, surprising crowd results, friendly competition, and the reveal.
 
 Working title: **CROWD GUESS**. Treat the name as provisional until branding is finalized.
 
@@ -183,5 +183,19 @@ Do not start with complex realtime multiplayer, a huge level system, an expensiv
 - Crowd prediction, not standard trivia, is the core mechanic.
 - Server owns scoring and trusted game state.
 - Keep operating costs low and architecture understandable.
-- Build for Hahamoments.com as a standalone branded game experience.
+- Build for Hahamoments.com as a standalone branded game experience. Hahamoments is the public-facing product name; do not label the game CROWD GUESS.
 - If a future idea conflicts with this vision, explain the trade-off before changing direction.
+
+
+## Brand decision — 2026-11-29
+
+- Official public-facing brand and game name: **Hahamoments**.
+- Tagline: **“What does the crowd think?”**
+- “Daily Challenge” is the primary game mode/action label.
+- “Crowd prediction” describes the mechanic; “Crowd Guess” is retired as the public product name.
+- Keep the existing GitHub repository slug for continuity unless a later explicit rename is requested.
+- Logo artwork is not final. Use a clean Hahamoments wordmark treatment in the frontend until production logo assets are approved.
+
+## Frontend implementation direction
+
+Build the real responsive React interface before final production artwork. The first implementation uses reusable CSS atmosphere, mascot and Crowd Orb components as replaceable visual placeholders. Keep content, controls and data visualizations as semantic UI. The four core routes/states are Home, Question, Crowd Reveal and Results. Initial gameplay may use local mock data only; clearly label Supabase, persistence, real crowd data and server-validated scoring as future integrations until implemented.
