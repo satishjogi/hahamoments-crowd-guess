@@ -14,8 +14,11 @@ create table public.questions (
   id uuid primary key default gen_random_uuid(),
   prompt text not null check (char_length(prompt) between 5 and 240),
   options jsonb not null check (
-    jsonb_typeof(options) = 'array'
-    and jsonb_array_length(options) = 2
+    case
+      when jsonb_typeof(options) = 'array'
+        then jsonb_array_length(options) = 2
+      else false
+    end
   ),
   category text not null,
   region_tags text[] not null default '{}',
