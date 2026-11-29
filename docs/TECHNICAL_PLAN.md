@@ -137,3 +137,19 @@ Start with free/low-cost tiers and curated question content. Avoid AI API calls 
 ## Frontend milestone — 2026-11-29
 
 The first frontend milestone is a React + TypeScript + Vite application with a responsive four-screen flow (Home, Question, Crowd Reveal, Results), local mock questions and replaceable CSS visual components. Framer Motion is used for restrained transitions. The first milestone does not imply Supabase connectivity, persistent guest identity, real crowd statistics, trusted scoring or production deployment. Add those only in subsequent verified milestones.
+
+
+## Backend foundation milestone — 2026-11-29
+
+The first Supabase foundation files are now committed:
+
+- `frontend/src/lib/supabase.ts`: browser client initialized only when the project URL and publishable key are provided through Vite environment variables.
+- `frontend/.env.example`: safe placeholder-only local configuration.
+- `supabase/migrations/20261129000100_initial_schema.sql`: initial profiles, questions, daily challenges, challenge-question ordering and player-answer tables.
+- RLS is enabled for all five tables. Client grants are least-privilege; game content is read-only to authenticated players, profiles are user-scoped, and player answers have no direct client write path.
+- `.github/workflows/frontend-ci.yml`: frontend typecheck and production build checks on relevant pushes and pull requests.
+- `frontend/src/vite-env.d.ts`: Vite environment variable typings.
+
+The migration is a proposed first schema and has **not** been applied to the live Supabase project or tested with pgTAP. Anonymous Auth must be enabled in the Supabase dashboard before guest sessions can be created. The app still uses local demo data; no Edge Function, guest-session UI flow, live crowd aggregate or trusted scoring has been implemented. Do not configure a secret/service-role key in the frontend.
+
+Next: verify the CI workflow result; review and test the migration in a safe Supabase environment; then implement the anonymous guest-session bootstrap and a server-side answer submission function before switching the game away from demo data.
