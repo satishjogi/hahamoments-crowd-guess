@@ -1,12 +1,12 @@
-# CROWD GUESS — Session Handoff / Project Memory
+# HAHAMOMENTS — Session Handoff / Project Memory
 
 > Update this file at the end of each substantial work session. This is the continuity checkpoint for future conversations and contributors.
 
 ## Project identity
 - Repository: `satishjogi/hahamoments-crowd-guess`
 - Product/site: Hahamoments.com
-- Working game name: CROWD GUESS
-- Current stage: product documentation updated; frontend implementation has not yet been verified/started in this repository.
+- Official public-facing game name: Hahamoments
+- Current stage: Hahamoments brand decision recorded; initial React/Vite frontend scaffold and four-screen local demo flow committed. Build/typecheck has not yet been run.
 
 ## Original intention — preserve this
 Create a highly shareable, browser-first social prediction game. Players choose which answer they think most people will select, then see the crowd distribution and their prediction score. It should feel like a polished, immersive, art-directed game world—not a generic quiz site. Guest play is default and instant. Friends can challenge each other through links and play asynchronously without signup. Daily play, streaks, scorecards, friend challenges and private leagues form the retention and viral loop. Monetization comes later through tasteful ads, premium features and sponsored interactive challenges.
@@ -17,6 +17,7 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - Friend-to-friend challenges: core feature; shareable unique links; async guest play.
 - Group challenge and private weekly league: planned modes.
 - Guest-first: no mandatory signup; anonymous identity; optional account linking later.
+- **Brand approved:** Hahamoments is the public-facing product and game name, matching Hahamoments.com. Tagline: “What does the crowd think?” Crowd prediction is the mechanic, not a separate game title. Keep the existing repository slug for continuity.
 - **Visual direction approved:** a stylized illustrated 3D floating-island world at purple twilight, with suspended islands, domed structures, bridges, crystals, plants, mist and an indigo/violet atmosphere accented by cyan and warm peach/pink/orange light.
 - **Mascot approved:** a small, friendly robot wearing a scarf is a recurring character and part of the game's identity. A luminous Crowd Orb, orbital rings and star-like motifs are recurring visual language.
 - `docs/ART_DIRECTION.md` is the canonical art bible. The generated master artwork is a direction-setting reference; it has not yet been committed as a repository asset. Final logo, font, exact colour values and production assets remain open.
@@ -38,7 +39,7 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 ## Current repository status
 - Repository: `satishjogi/hahamoments-crowd-guess`.
 - Product vision, contributor instructions and session handoff have been updated to reflect the confirmed art-direction consistency and global-content decisions.
-- The repository remains documentation-first. No application code, deployment integration, Supabase project, CI workflow or production hosting has been verified as implemented.
+- Initial frontend code now exists under `frontend/`: Vite/React/TypeScript scaffold, responsive Home/Question/Crowd Reveal/Results flow, local illustrative questions and CSS-built temporary floating-world/robot/Orb visuals. This is a front-end prototype only; it has no Supabase connection, persistent identity, live crowd data, trusted scoring, tests, or verified deployment.
 
 ## Next recommended actions
 1. Turn the approved master concept into a visual reference board and create the mascot character sheet.
@@ -54,7 +55,7 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 11. Verify Hostinger and Supabase setup before production deployment.
 
 ## Open decisions
-- Final brand/logo and whether CROWD GUESS remains the name.
+- Final Hahamoments logo artwork and lockup.
 - Exact palette values to sample from master artwork and final typography selection.
 - Final production master artwork, mascot character sheet and screen-specific asset exports.
 - Scoring formula and minimum crowd sample for percentile/results.
@@ -84,3 +85,15 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - Important asset status: the generated image exists in the conversation but has **not** been committed to GitHub. Do not claim that the image file itself is safely stored in the repository.
 - Next step: refine the four core screen compositions as a coherent UI system, then finalize mascot consistency and measured design tokens. Keep the current floating-island world, scarf-wearing robot and Crowd Orb.
 - No frontend code or tests were changed/run in this documentation update.
+
+
+## Session update — 2026-11-29 (Hahamoments brand + frontend foundation)
+
+- Confirmed the official public-facing game/product brand is **Hahamoments**, matching Hahamoments.com. Tagline: **“What does the crowd think?”** The old CROWD GUESS name is retired as the public game title; crowd prediction remains the mechanic. Existing GitHub repository slug is retained for continuity.
+- Updated README, product vision, art direction, contributor instructions and technical plan to reflect the brand and frontend-first approach.
+- Added the initial React + TypeScript + Vite frontend scaffold under `frontend/`: package manifest, HTML entry, Vite config, TypeScript config, React entry point, application and stylesheet.
+- Implemented a first local-demo flow for Home, Question, Crowd Reveal and Results. Includes answer selection, five-question progression, sample crowd distributions, result summary and share-copy action.
+- Used CSS-built temporary twilight atmosphere, floating islands, robot mascot and Crowd Orb placeholders so production artwork can be swapped in later.
+- Important limitations: questions and crowd percentages are illustrative local data; guest identity is not persisted; no Supabase connection, live crowd data, server-side scoring, friend links, tests, or deployment have been implemented/verified.
+- Build/typecheck has **not** been run in this environment. The next step is to install dependencies and run `npm run typecheck` and `npm run build`, then browser-review all four screens responsively.
+- The generated concept artwork is still not committed as a production image asset.
