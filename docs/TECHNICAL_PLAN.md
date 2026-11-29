@@ -153,3 +153,8 @@ The first Supabase foundation files are now committed:
 The initial migration was applied by the user in the live Supabase SQL Editor on 2026-11-29. The user confirmed the five expected tables were created and the policy query returned the expected SELECT policies plus one profile UPDATE policy. Anonymous sign-ins were also enabled by the user. These are user-reported dashboard results, not independently inspected. No Edge Function, live challenge loading, answer persistence, crowd aggregate or trusted scoring has been implemented. Do not configure a secret/service-role key in the frontend.
 
 Next: configure the Supabase URL and publishable key as Hostinger build environment variables and redeploy; verify anonymous guest creation in the deployed site; then implement a server-side answer submission function and live challenge/aggregate retrieval before switching the game away from demo data.
+
+
+## Live daily-question milestone — 2026-11-29
+
+The frontend now reads the published daily challenge and its ordered questions from Supabase using the authenticated SELECT policies. The first seed script is `supabase/seed/20261129_first_daily_challenge.sql`; it publishes five starter questions for the current `Asia/Kuala_Lumpur` date. Run it in the Supabase SQL Editor after the initial schema has been applied. The UI deliberately does not display fake crowd percentages or a fabricated score: answers remain in the browser session only until the trusted submission function is implemented. This milestone does not yet save player answers or calculate real crowd results.
