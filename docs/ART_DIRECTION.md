@@ -144,3 +144,18 @@ Before the visual system is considered production-ready, create:
 - Crowd Orb and floating-island motifs: part of the approved concept direction.
 - Final logo artwork, font selection, exact HEX tokens, production asset files and animation sheets: **not yet finalized**.
 - The generated master concept is a visual reference; it has not yet been committed as a repository asset.
+
+
+## 13. Concept board — 2026-11-29
+
+A combined CROWD GUESS concept board was generated in the conversation and accepted by the user as a suitable next visual reference. It brings together:
+- The floating-island twilight world and CROWD GUESS brand presentation.
+- The scarf-wearing robot mascot shown in multiple expressions and gestures.
+- A palette/key-elements panel featuring the Crowd Orb, floating islands and portal motifs.
+- Four mobile screen explorations: Home, Question, Crowd Reveal and Results.
+
+Treat this board as an **approved exploratory reference**, not a pixel-perfect specification. It is useful for composition, atmosphere and seeing the four screens together. Some details (including exact colour values, final logo, typography, mascot construction and UI measurements) remain provisional and must be reconciled against the master art direction before production.
+
+The mascot must remain recognizably consistent across all poses: same body proportions, head/display, face treatment, scarf silhouette and materials. Do not copy incidental inaccuracies or garbled microcopy from generated artwork. All screen text, data and controls must be implemented as real accessible UI.
+
+The concept board image was generated during the 2026-11-29 conversation. **It has not been uploaded to this repository yet**; this document preserves its design decisions and status, but does not replace storing the actual image asset.
