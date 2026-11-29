@@ -1,0 +1,134 @@
+# CROWD GUESS — Technical Plan
+
+## Repository and deployment intent
+
+This repository is the **single source of truth** for the game's frontend, backend code, database migrations, configuration examples, documentation and deployment workflows.
+
+Production target: **Hahamoments.com** (game route/subdomain to be decided). Current preferred deployment:
+- GitHub: source control, issues, pull requests and CI.
+- Hostinger Business: production frontend hosting, subject to confirming the account's exact deployment options and build settings.
+- Supabase: PostgreSQL, anonymous authentication, Edge Functions and backend services.
+
+GitHub Pages is not the recommended production host for this commercial game. GitHub stores the code; it does not run the Supabase backend. Keep deployment configuration documented and verify current provider capabilities/pricing before launch.
+
+## Preferred stack
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Framer Motion for UI motion and transitions
+- PixiJS for efficient immersive 2D scenes, particles, glow and Crowd Orb effects
+
+Use React for interface/state and PixiJS for graphic scenes where it adds value. Avoid rendering the entire UI in Pixi. Do not add a full 3D engine unless a concrete product requirement justifies its bundle/performance cost.
+
+### Backend / platform
+- Supabase PostgreSQL
+- Supabase Auth, including anonymous guest identity
+- Supabase Edge Functions for trusted actions (challenge creation, answer submission, scoring, result retrieval, account linking workflows as appropriate)
+- Supabase Row Level Security (RLS) on exposed tables
+- Supabase migrations committed to this repository
+
+Avoid a separate FastAPI server for MVP unless requirements or cost/scale evidence justify it. No live multiplayer infrastructure is needed for asynchronous challenges.
+
+## Suggested repository layout
+
+Keep existing project files intact and evolve structure as implementation begins. Target layout:
+
+```
+/
+├── README.md
+├── AGENTS.md
+├── docs/
+│   ├── PRODUCT_VISION.md
+│   ├── TECHNICAL_PLAN.md
+│   └── SESSION_HANDOFF.md
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── game/
+│   │   ├── graphics/
+│   │   ├── pages/
+│   │   └── styles/
+│   ├── public/
+│   └── package.json
+├── supabase/
+│   ├── config.toml
+│   ├── migrations/
+│   └── functions/
+│       ├── submit-answer/
+│       ├── create-challenge/
+│       └── ...
+└── .github/
+    └── workflows/
+```
+
+This is a target structure, not a claim that all folders/code already exist. Inspect repository state before creating or moving files.
+
+## Core data model (initial proposal)
+
+- `profiles`: player ID, optional display name/avatar, created/updated timestamps.
+- `questions`: prompt, answer options, category, status, content metadata and publication dates.
+- `daily_challenges`: date/timezone policy, question set and publication state.
+- `answers`: player, question/challenge, selected option, submitted time; enforce one valid submission per player/question as intended.
+- `scores`: validated score and scoring version.
+- `friend_challenges`: secure random invite token/hash, creator, question set, status, expiry and visibility.
+- `challenge_participants`: challenge, player, completion state and result.
+- `leagues`: private league name, owner, period and invite settings.
+- `league_members`: league/player membership and leaderboard aggregates.
+
+Finalize schema through reviewed migrations. Add indexes, constraints, deletion/retention policies and RLS before production.
+
+## Security and integrity
+
+- Never expose Supabase service-role keys or other secrets in frontend code, Vite variables or committed files.
+- Only public anon/publishable keys may be used client-side, with strict RLS.
+- Score and crowd-result calculations must be trusted server-side.
+- Validate question IDs, answer choices, challenge membership, expiry, duplicate submissions and rate limits in backend functions.
+- Use cryptographically random, unguessable challenge tokens; do not expose sequential IDs as invite secrets.
+- Protect crowd distributions from manipulation and avoid presenting tiny samples as statistically reliable.
+- Use environment variables and committed `.env.example` files containing placeholders only.
+- Keep personal data minimal; do not require email for basic guest play.
+- Include abuse/reporting controls before public leaderboards or open user-generated content.
+
+## Guest identity and account linking
+
+Anonymous authentication should permit play without signup. Store identity server-side through auth user ID. Local storage may support UX/offline state but must not be the source of trusted scores. Provide a later account-linking flow to preserve guest progress across devices. Document guest-loss risk if the player does not link an account.
+
+## Performance and accessibility
+
+- Optimize mobile first; test real mid-range devices.
+- Lazy-load graphics and nonessential routes.
+- Cap particle count and adjust quality by device/performance.
+- Respect `prefers-reduced-motion`; offer reduced effects.
+- Ensure keyboard navigation, visible focus, sufficient contrast and screen-reader labels.
+- Keep question/answer text as semantic HTML, not embedded only in canvas.
+- Avoid blocking gameplay with large assets or long animations.
+
+## CI/CD
+
+Desired workflow:
+1. Pull request: install dependencies, lint, type-check, test, build.
+2. Main branch: deploy frontend to Hostinger using the supported GitHub integration or a secure GitHub Actions workflow.
+3. Supabase: deploy Edge Functions and migrations through a deliberate, environment-specific workflow; never automatically apply unreviewed destructive migrations to production.
+4. Keep staging/test and production environments separate when practical.
+5. Document rollback and backup/restore procedures.
+
+Do not assume a deployment integration is configured until verified in the user's Hostinger/Supabase accounts.
+
+## Cost approach
+
+Start with free/low-cost tiers and curated question content. Avoid AI API calls in the gameplay loop. Review provider limits, inactivity pausing, database/storage, function invocations, bandwidth and production reliability before public promotion. Reassess costs as real usage data arrives.
+
+## Open decisions
+
+- Final brand name, logo and visual assets.
+- Exact Hahamoments URL path/subdomain.
+- Scoring formula and crowd-sample threshold.
+- Daily reset timezone and global audience handling.
+- Challenge expiration, rematch and group size rules.
+- Anonymous account linking provider/flow.
+- Analytics and consent approach, especially for younger users and privacy.
+- Production Supabase plan and Hostinger deployment method.
