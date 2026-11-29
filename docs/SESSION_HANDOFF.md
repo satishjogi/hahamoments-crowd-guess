@@ -108,3 +108,17 @@ Create a highly shareable, browser-first social prediction game. Players choose 
 - No Supabase migration, database tables, RLS policies, Auth flow, Supabase client module or Edge Functions have been created yet. The frontend remains a local-data prototype.
 - Next implementation sequence: (1) inspect current frontend files and run install/typecheck/build; (2) add Supabase JS client configuration and a safe `.env.example`; (3) design and commit an initial SQL migration with least-privilege RLS; (4) implement anonymous guest sessions and secure answer submission/aggregate reveal; (5) configure the publishable key as a Hostinger environment variable and verify deployment. Never expose raw player answers or trusted scoring logic to unrestricted client reads/writes.
 - Current milestone: **Supabase project created and publishable key provided; backend integration not yet implemented.**
+
+
+## Session update — 2026-11-29 (Supabase foundation scaffold)
+
+- Reviewed the current frontend source and project documentation. The four-screen React/Vite prototype is still a local-data demo; its sample crowd percentages and local score are not live player results.
+- Added `@supabase/supabase-js` to `frontend/package.json`.
+- Added `frontend/.env.example` with placeholders for `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. The user's actual publishable key is not stored in GitHub. No secret/service-role key or database password was requested or committed.
+- Added `frontend/src/lib/supabase.ts`, which initializes a browser client only when both environment variables are configured, plus `frontend/src/vite-env.d.ts` for Vite environment typing. This is configuration only; the app does not yet call Supabase.
+- Added initial migration `supabase/migrations/20261129000100_initial_schema.sql` with profiles, questions, daily challenges, challenge-question ordering and player answers. RLS is enabled on all five tables; authenticated players can read published content and their own profile/answers; player answers have no direct client write grant/policy. The migration has not been applied to the live project and has not been pgTAP-tested.
+- Added `.github/workflows/frontend-ci.yml` to run frontend typecheck and build on relevant pushes and pull requests. A GitHub commit status lookup returned no statuses at the time checked; do not claim the workflow passed. No local npm install, typecheck or build was run in this environment.
+- Updated `frontend/README.md` and `docs/TECHNICAL_PLAN.md` with configuration instructions and the accurate milestone status.
+- Commits created during this milestone: package dependency `e6cb006`; env template `c461e39`; Supabase client `051207e`; migration `21679ca` (follow-up validation fix `3499455`); CI workflow `8bcd035`; frontend README `c8f5ab9`; Vite typings `fd4a498`; technical plan `ac670c9`.
+- Current state: Supabase project exists and publishable key was provided by the user; repository-side client/schema scaffolding is committed. The live Supabase project, GitHub integration, Auth settings, migration application, and Hostinger environment variables remain unverified.
+- Next exact tasks: (1) check GitHub Actions workflow run and fix any type/build errors; (2) inspect the live Supabase Auth settings and enable anonymous sign-ins; (3) review/apply migration in a safe project environment and run RLS tests; (4) implement anonymous guest bootstrap and trusted Edge Function answer submission/aggregate retrieval; (5) configure Hostinger environment variables and verify the deployed app.
