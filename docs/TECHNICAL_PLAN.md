@@ -150,6 +150,6 @@ The first Supabase foundation files are now committed:
 - `.github/workflows/frontend-ci.yml`: frontend typecheck and production build checks on relevant pushes and pull requests.
 - `frontend/src/vite-env.d.ts`: Vite environment variable typings.
 
-The migration is a proposed first schema and has **not** been applied to the live Supabase project or tested with pgTAP. Anonymous Auth must be enabled in the Supabase dashboard before guest sessions can be created. The app still uses local demo data; no Edge Function, guest-session UI flow, live crowd aggregate or trusted scoring has been implemented. Do not configure a secret/service-role key in the frontend.
+The initial migration was applied by the user in the live Supabase SQL Editor on 2026-11-29. The user confirmed the five expected tables were created and the policy query returned the expected SELECT policies plus one profile UPDATE policy. Anonymous sign-ins were also enabled by the user. These are user-reported dashboard results, not independently inspected. No Edge Function, live challenge loading, answer persistence, crowd aggregate or trusted scoring has been implemented. Do not configure a secret/service-role key in the frontend.
 
-Next: verify the CI workflow result; review and test the migration in a safe Supabase environment; then implement the anonymous guest-session bootstrap and a server-side answer submission function before switching the game away from demo data.
+Next: configure the Supabase URL and publishable key as Hostinger build environment variables and redeploy; verify anonymous guest creation in the deployed site; then implement a server-side answer submission function and live challenge/aggregate retrieval before switching the game away from demo data.
